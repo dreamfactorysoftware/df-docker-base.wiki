@@ -4,16 +4,13 @@
 
 3. Make your changes and please provide comments in the file highlighting what has changed.
 
-4. Add, commit, and push your changes to your branch.
+4. Add, commit, and push your changes to your branch. Once you're happy merge to develop, and then to master.
 
-5. Once the branch has been merged to master, you will want to clone the image from [Dockerhub](https://hub.docker.com/repository/docker/dreamfactorysoftware/df-base-img): `docker pull dreamfactorysoftware/df-base-img`
+5. Dockerhub no will no longer build an image automatically from github on the free tier. As a result you will need to build it yourself locally. Add a tag, whether preexisting or a new one
 
-6. List the images to obtain the image id:
-`docker images`
-
-7. Tag the image:
-`docker tag <image_id> dreamfactorysoftware/df-base-img:<image_tag>`
-Full example `docker tag d2e8057f3349 dreamfactorysoftware/df-base-img:php7.3`
+```
+docker build -t dreamfactorysoftware/df-base-img:<TAG> . --no-cache 
+```
 
 8. Push the image to Dockerhub:
-`docker push dreamfactorysoftware/df-base-img`
+`docker push dreamfactorysoftware/df-base-img:<TAG>`
